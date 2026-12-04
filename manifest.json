@@ -1,0 +1,28 @@
+[
+  {
+    "guid": "dfbd3df8-2024-4ca9-9d06-16854a90ee2a",
+    "name": "KinoAPI",
+    "description": "Фильмы, сериалы, сезоны, эпизоды и изображения из KinoAPI.",
+    "overview": "KinoAPI metadata and artwork",
+    "owner": "BrainDeLook",
+    "category": "Metadata",
+    "versions": [
+      {
+        "version": "0.1.1.0",
+        "changelog": "Поиск фильмов и сериалов, метаданные, изображения, сезоны и эпизоды из KinoAPI.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/BrainDeLook/jellyfin-plugin-kinoapi/releases/download/v0.1.1/KinoAPI-0.1.1-jellyfin-12-catalog.zip",
+        "checksum": "7d0bc387764fda6cd1630dc9ca833198",
+        "timestamp": "2026-12-04T13:42:56Z"
+      },
+      {
+        "version": "0.1.0.0",
+        "changelog": "Поиск фильмов и сериалов, метаданные, изображения, сезоны и эпизоды из KinoAPI.",
+        "targetAbi": "10.11.11.0",
+        "sourceUrl": "https://github.com/BrainDeLook/jellyfin-plugin-kinoapi/releases/download/v0.1.1/KinoAPI-0.1.0-jellyfin-10.11-catalog.zip",
+        "checksum": "ff56ec561f805c24f8494451d8dd036e",
+        "timestamp": "2026-12-04T13:42:56Z"
+      }
+    ]
+  }
+]

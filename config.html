@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>KinoAPI</title></head>
+<body>
+<div id="kinoApiConfig" data-role="page" class="page type-interior pluginConfigurationPage">
+    <div data-role="content">
+        <div class="content-primary">
+            <form>
+                <div class="inputContainer">
+                    <label class="inputLabel inputLabelUnfocused" for="kinoApiKey">Ключ KinoAPI</label>
+                    <input id="kinoApiKey" is="emby-input" type="password" autocomplete="off" spellcheck="false">
+                    <div class="fieldDescription">Ключ создаётся в личном кабинете <a href="https://kinoapi.lampac.dev/" target="_blank" rel="noopener noreferrer">KinoAPI</a>.</div>
+                </div>
+                <button is="emby-button" type="submit" class="raised button-submit block">Сохранить</button>
+                <p role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+    <script>
+        (() => {
+            const page = document.querySelector('#kinoApiConfig');
+            const form = page.querySelector('form');
+            const key = page.querySelector('#kinoApiKey');
+            const submit = page.querySelector('button');
+            const status = page.querySelector('[role="status"]');
+            const pluginId = 'dfbd3df8-2024-4ca9-9d06-16854a90ee2a';
+            let config;
+            page.addEventListener('pageshow', async () => {
+                submit.disabled = true;
+                status.textContent = '';
+                try {
+                    config = await ApiClient.getPluginConfiguration(pluginId);
+                    key.value = config.ApiKey || '';
+                    submit.disabled = false;
+                } catch {
+                    status.textContent = 'Не удалось загрузить настройки.';
+                }
+            });
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!config || submit.disabled) return;
+                submit.disabled = true;
+                try {
+                    config.ApiKey = key.value.trim();
+                    await ApiClient.updatePluginConfiguration(pluginId, config);
+                    status.textContent = 'Настройки сохранены.';
+                } catch {
+                    status.textContent = 'Не удалось сохранить настройки.';
+                } finally {
+                    submit.disabled = false;
+                }
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
